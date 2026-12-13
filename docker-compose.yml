@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    command: python3 bot.py
+    restart: unless-stopped
+    network_mode: "host"
+    # Uncomment if deploying with a local config.env file:
+    # env_file:
+    #   - config.env

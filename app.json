@@ -1,0 +1,54 @@
+{
+  "name": "SaveRestrict Bot",
+  "description": "High-Speed Telegram Save Restricted Content Bot (4GB Upload + Multi-Session MTProto + Personal GDrive)",
+  "stack": "container",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram Bot Token from @BotFather",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Telegram App API_ID from my.telegram.org",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Telegram App API_HASH from my.telegram.org",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram User ID",
+      "required": true
+    },
+    "DATABASE_URL": {
+      "description": "MongoDB Atlas Connection URI (mongodb+srv://...)",
+      "required": true
+    },
+    "USER_SESSION_STRING": {
+      "description": "Pyrogram v2 Premium User Session String (for 4GB uploads, fast upload/download & private channels)",
+      "required": false
+    },
+    "LOG_CHANNEL": {
+      "description": "Private Channel ID (-100xxxxxxxxxx) where Bot & User Session are Admins (for MTProto bridging, 4GB uploads & task logs)",
+      "required": false
+    },
+    "HELPER_BOT_TOKENS": {
+      "description": "Optional comma-separated extra Bot Tokens for multi-bot parallel MTProto downloads",
+      "required": false
+    },
+    "FAST_DOWNLOAD": {
+      "description": "Enable high-speed 1MB-chunk parallel MTProto download engine",
+      "value": "True",
+      "required": false
+    },
+    "OWNER_USERNAME": {
+      "description": "Your Telegram Username (without @) for VIP Buy/Contact button",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}

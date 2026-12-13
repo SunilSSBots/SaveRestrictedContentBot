@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: saverestrict-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: USER_SESSION_STRING
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: HELPER_BOT_TOKENS
+        sync: false
+      - key: OWNER_USERNAME
+        sync: false
+      - key: FAST_DOWNLOAD
+        value: "True"
