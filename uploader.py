@@ -529,7 +529,7 @@ class TgUploader:
     async def __msg_to_reply(self):
         msg_user = self.__listener.message.from_user
         log_dest = str(config_dict.get("LOG_CHANNEL") or "")
-        if log_dest and not self.__listener.excep_chat:
+        if log_dest:
             try:
                 self.__leechmsg = await sendMultiMessage(
                     str(log_dest),
@@ -671,10 +671,7 @@ class TgUploader:
         try:
             should_send_pm = self.__listener.isPrivate or (
                 self.__bot_pm
-                and (
-                    (self.__leechmsg and not self.__listener.excep_chat)
-                    or self.__listener.isSuperGroup
-                )
+                and (self.__leechmsg or self.__listener.isSuperGroup)
             )
             if should_send_pm and self.__sent_msg.chat.id != self.__user_id:
                 copied_group = await bot.copy_media_group(
