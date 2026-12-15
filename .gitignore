@@ -1,40 +1,8 @@
-# Secrets & Local Environment
-config.env
-.env
-.env.*
-credentials.json
-token.json
-*.pickle
-.netrc
-cookies.txt
-rclone.conf
-
-# Telegram Sessions & Runtime Data
-*.session
-*.session-journal
-*.db
-data*
-.restartmsg
-log.txt
-rlog.txt
-*.log
-
-# Downloads & Dynamic Folders
-downloads/
-Thumbnails/
-MediaInfo/
-Images/
-tokens/
-accounts/
-rclone/
-
-# Python & IDE
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.venv/
-venv/
-.vscode/
-.idea/
+node_modules/
+build/
+dist/
+coverage/
 .DS_Store
+*.log
+.env*
+!.env.example
